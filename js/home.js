@@ -42,11 +42,46 @@
     .map((e, i) => `<button class="dot${i === 0 ? " active" : ""}" data-index="${i}" aria-label="Show ${FF.esc(e.title)}"></button>`)
     .join("");
 
-  const slides = hero.querySelectorAll(".slide");
+  const slides = hero.querySelectorAll(".slide"); // originals only
   const dots = dotsWrap.querySelectorAll(".dot");
-  const show = (i) => {
-    index = (i + featured.length) % featured.length;
-    hero.style.transform = `translateX(-${index * 100}%)`;
+  const count = slides.length;
+
+  /* Infinite loop: a clone of the last slide is placed before the first, and a
+     clone of the first after the last. The track position `pos` runs 0..count+1
+     (originals are 1..count). After animating onto a clone, the track silently
+     jumps to the matching original, so wrapping keeps its natural direction. */
+  const looping = count > 1;
+  if (looping) {
+    const makeClone = (s) => {
+      const c = s.cloneNode(true);
+      c.classList.remove("active");
+      c.classList.add("slide--clone");
+      c.setAttribute("aria-hidden", "true");
+      c.querySelectorAll("a, button").forEach((el) => (el.tabIndex = -1));
+      return c;
+    };
+    hero.prepend(makeClone(slides[count - 1]));
+    hero.append(makeClone(slides[0]));
+  } else {
+    carousel.querySelectorAll(".carousel-btn").forEach((b) => (b.hidden = true));
+  }
+
+  let pos = looping ? 1 : 0;
+  let animating = false;
+  let settleTimer = null;
+
+  const setTrack = (animate) => {
+    if (!animate) hero.style.transition = "none";
+    hero.style.transform = `translateX(-${pos * 100}%)`;
+    if (!animate) {
+      void hero.offsetWidth; // apply the jump before re-enabling the transition
+      hero.style.transition = "";
+    }
+  };
+
+  // Keep dots, active slide and focusable links in sync with the logical index
+  const syncState = () => {
+    index = looping ? (pos - 1 + count) % count : 0;
     slides.forEach((s, n) => {
       const on = n === index;
       s.classList.toggle("active", on);
@@ -58,11 +93,36 @@
       d.setAttribute("aria-current", n === index ? "true" : "false");
     });
   };
-  carousel.querySelectorAll(".carousel-btn").forEach((b) => b.addEventListener("click", () => show(index + Number(b.dataset.step))));
-  dots.forEach((d) => d.addEventListener("click", () => show(Number(d.dataset.index))));
+
+  // Runs once per transition: from transitionend, or a timeout fallback
+  // (e.g. when reduced-motion disables transitions and no event fires)
+  const settle = () => {
+    clearTimeout(settleTimer);
+    if (!animating) return;
+    animating = false;
+    if (pos === 0) { pos = count; setTrack(false); }
+    else if (pos === count + 1) { pos = 1; setTrack(false); }
+  };
+  hero.addEventListener("transitionend", (ev) => {
+    if (ev.target === hero && ev.propertyName === "transform") settle();
+  });
+
+  const goTo = (targetPos) => {
+    if (!looping || animating || targetPos === pos) return; // ignore clicks mid-transition
+    animating = true;
+    pos = targetPos;
+    setTrack(true);
+    syncState();
+    const ms = parseFloat(getComputedStyle(hero).transitionDuration) * 1000 || 0;
+    settleTimer = setTimeout(settle, ms + 80);
+  };
+  const step = (delta) => goTo(pos + delta);
+
+  carousel.querySelectorAll(".carousel-btn").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.step))));
+  dots.forEach((d) => d.addEventListener("click", () => goTo(Number(d.dataset.index) + 1)));
   viewport.addEventListener("keydown", (ev) => {
-    if (ev.key === "ArrowLeft") show(index - 1);
-    if (ev.key === "ArrowRight") show(index + 1);
+    if (ev.key === "ArrowLeft") step(-1);
+    if (ev.key === "ArrowRight") step(1);
   });
 
   /* Touch swipe: horizontal movement > 45px changes slide; vertical scrolling is left alone */
@@ -75,10 +135,11 @@
     if (startX === null) return;
     const dx = ev.changedTouches[0].clientX - startX;
     const dy = ev.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
     startX = null;
   });
-  show(0);
+  setTrack(false);
+  syncState();
 
   /* ---------- Category quick links ---------- */
   document.getElementById("chips").innerHTML = FF_CATEGORIES.map(

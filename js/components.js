@@ -166,7 +166,7 @@
     FF.openModal(`
       <div class="modal-icon">${FF.icons.users}</div>
       <h2 id="modal-title">${title}</h2>
-      <p class="muted">Accounts aren't available in this prototype. FindFund is an early MVP that uses mock data only —
+      <p class="muted">Accounts aren't available in this prototype. findfund is an early MVP that uses mock data only —
       sign-in and registration for organizers and companies are planned for a future version.</p>
       <div class="modal-actions">
         <a class="btn btn-primary" href="events.html">Browse events</a>
@@ -195,7 +195,7 @@
       ${FF_CATEGORIES.map((c) => `<a href="${FF.categoryUrl(c)}">${FF.esc(c)}</a>`).join("")}
       <h3>For Organizers</h3>
       <a href="about.html#find-sponsors">Find Sponsors</a>
-      <a href="about.html#how-it-works">How FindFund Works</a>
+      <a href="about.html#how-it-works">How findfund Works</a>
       <h3>For Companies</h3>
       <a href="events.html?section=seeking">Discover Events</a>
       <a href="about.html#why-sponsor">Why Sponsor University Events</a>
