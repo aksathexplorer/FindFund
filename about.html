@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How FindFund Works — FindFund</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234285A8'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-weight='700' font-size='20' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main id="main">
+    <section class="page-hero">
+      <div class="shapes" aria-hidden="true">
+        <span class="shape shape--blue"></span><span class="shape shape--yellow"></span><span class="shape shape--green"></span>
+      </div>
+      <div class="container">
+        <span class="eyebrow">About FindFund</span>
+        <h1>A marketplace for <span class="grad-text">university event</span> sponsorship</h1>
+        <p>University events put companies in front of concentrated, engaged student audiences. FindFund helps organizers present their events clearly and helps companies find the right ones to support.</p>
+        <nav class="page-hero-links" aria-label="On this page">
+          <a href="#how-it-works">How it works</a><a href="#find-sponsors">For organizers</a><a href="#why-sponsor">For companies</a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="container page">
+      <section id="how-it-works" class="block anchor">
+        <h2>How FindFund Works</h2>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><h3>Organizers list events</h3><p>Student organizations describe their event, audience, past performance and sponsorship packages.</p></div>
+          <div class="step"><span class="step-n">2</span><h3>Companies discover</h3><p>Companies browse by category, search by keyword, and compare expected attendance and reach.</p></div>
+          <div class="step"><span class="step-n">3</span><h3>Evaluate the fit</h3><p>Each event page separates historical results from projections so sponsors can judge value honestly.</p></div>
+          <div class="step"><span class="step-n">4</span><h3>Express interest</h3><p>Companies send a sponsorship inquiry, and the two sides agree on terms directly.</p></div>
+        </div>
+      </section>
+
+      <section id="find-sponsors" class="block anchor split">
+        <div>
+          <span class="eyebrow">For organizers</span>
+          <h2>Find sponsors for your event</h2>
+          <p>Your event is more than a date on a calendar — it's access to an audience companies struggle to reach. A strong FindFund listing helps you make that case.</p>
+          <ul class="ticks">
+            <li><span>✓</span><span>Present audience size, disciplines and participating universities</span></li>
+            <li><span>✓</span><span>Show the growth of previous editions with clear historical data</span></li>
+            <li><span>✓</span><span>Offer clear Bronze, Silver and Gold packages, priced or negotiable</span></li>
+          </ul>
+          <div class="notice">Event listing isn't available in this prototype — organizer accounts are planned for a future version.</div>
+          <button class="btn btn-primary" data-account="register">Register as an organizer</button>
+        </div>
+        <div class="split-visual"><img class="split-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=70" alt="Students collaborating around a laptop" data-seed="organizers" loading="lazy"><div class="float float--a"><span class="float-icon">✓</span><span><b>Clear packages</b><small>Bronze · Silver · Gold</small></span></div></div>
+      </section>
+
+      <section id="why-sponsor" class="block anchor">
+        <span class="eyebrow">For companies</span>
+        <h2>Why sponsor university events?</h2>
+        <div class="steps">
+          <div class="step"><span class="step-n">✦</span><h3>Reach early adopters</h3><p>Students are quick to try new products and form brand habits that last well beyond graduation.</p></div>
+          <div class="step"><span class="step-n">✦</span><h3>Recruit talent</h3><p>Meet motivated students in a setting that's more memorable than a job board or career fair booth.</p></div>
+          <div class="step"><span class="step-n">✦</span><h3>Targeted audiences</h3><p>Choose events by discipline — from AI conferences to case competitions — to reach the people who matter to you.</p></div>
+          <div class="step"><span class="step-n">✦</span><h3>Community goodwill</h3><p>Support student initiatives and build a positive reputation on campus.</p></div>
+        </div>
+        <a class="btn btn-primary" href="events.html?section=seeking">Discover events looking for sponsors</a>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>FF.mountShell();</script>
+</body>
+</html>

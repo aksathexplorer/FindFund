@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindFund — University Event Sponsorship Marketplace</title>
+  <meta name="description" content="FindFund connects university event organizers with companies looking to reach students.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234285A8'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-weight='700' font-size='20' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main id="main">
+    <!-- Hero: open headline, no container -->
+    <section class="hero">
+      <div class="shapes" aria-hidden="true">
+        <span class="shape shape--blue"></span>
+        <span class="shape shape--yellow"></span>
+        <span class="shape shape--coral"></span>
+        <span class="shape shape--green"></span>
+      </div>
+      <div class="container hero-inner">
+        <p class="eyebrow">The sponsorship marketplace for campus events</p>
+        <h1 class="hero-title">Find the right audience<span class="punct">.</span><br><span class="hl">Fund the right events<span class="punct">.</span></span></h1>
+        <p class="hero-sub">Browse university events looking for sponsors, compare audience and reach, and express interest in a few clicks.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="events.html?section=seeking">Discover events to sponsor</a>
+          <a class="btn btn-text" href="about.html#how-it-works">How FindFund works <span aria-hidden="true">→</span></a>
+        </div>
+        <nav class="cat-links" id="chips" aria-label="Browse by category"></nav>
+      </div>
+    </section>
+
+    <!-- Featured event showcase -->
+    <section class="featured" aria-label="Featured events">
+      <div class="container">
+        <div class="section-head"><h2>Featured events</h2></div>
+        <div class="carousel" id="featuredCarousel" aria-roledescription="carousel">
+          <button class="hero-btn carousel-btn carousel-btn--prev" data-step="-1" aria-label="Previous featured event"></button>
+          <div class="carousel-viewport" tabindex="0" aria-label="Featured events — use arrow keys or swipe to navigate">
+            <div class="slides" id="heroSlides" aria-live="polite"></div>
+          </div>
+          <button class="hero-btn carousel-btn carousel-btn--next" data-step="1" aria-label="Next featured event"></button>
+        </div>
+        <div class="hero-dots" id="heroDots"></div>
+      </div>
+    </section>
+
+    <div id="rows"></div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
