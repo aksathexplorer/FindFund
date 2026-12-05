@@ -1,6 +1,6 @@
 # FindFund
 
-> An experimental, AI-generated university event sponsorship marketplace prototype, developed for learning and educational purposes.
+> An experimental, AI-generated university event sponsorship marketplace prototype, developed for learning purposes.
 
 ![Status: Experimental MVP](https://img.shields.io/badge/status-experimental%20MVP-orange)
 ![Stack: HTML · CSS · JavaScript](https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-142B45)
